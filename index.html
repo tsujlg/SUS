@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUS - Sistema Único de Saúde</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #susBtn {
+      margin-top: 30px;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button, select {
+      padding: 6px 12px;
+      margin: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    select {
+      width: 200px;
+    }
+
+    #descricao {
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+    }
+
+    @keyframes girar {
+      0% { transform: rotate(0deg) translate(0,0); }
+      25% { transform: rotate(90deg) translate(15px, 10px); }
+      50% { transform: rotate(180deg) translate(-15px, -15px); }
+      75% { transform: rotate(270deg) translate(10px, 20px); }
+      100% { transform: rotate(360deg) translate(0,0); }
+    }
+
+    #resultado {
+      font-size: 20px;
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+      position: absolute;
+      animation: girar 2s linear infinite;
+      display: none;
+    }
+
+    #doencaContainer {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <button id="susBtn">SUS</button>
+
+  <div id="doencaContainer" style="display:none;">
+    <select id="doencaSelect">
+      <option value="">--Selecione--</option>
+      <option value="gripe">Gripe</option>
+      <option value="dengue">Dengue</option>
+      <option value="sarampo">Sarampo</option>
+      <option value="catapora">Catapora</option>
+      <option value="covid">COVID-19</option>
+      <option value="ebola">Ebola</option>
+      <option value="zika">Zika</option>
+      <option value="febreamarela">Febre Amarela</option>
+      <option value="tuberculose">Tuberculose</option>
+      <option value="hepatite">Hepatite</option>
+      <option value="hiv">HIV</option>
+    </select>
+    <br>
+    <button id="cureBtn">Cure</button>
+    <div id="descricao"></div>
+  </div>
+
+  <p id="resultado">Hello World</p>
+
+  <script>
+    const susBtn = document.getElementById('susBtn');
+    const doencaContainer = document.getElementById('doencaContainer');
+    const cureBtn = document.getElementById('cureBtn');
+    const doencaSelect = document.getElementById('doencaSelect');
+    const descricao = document.getElementById('descricao');
+    const resultado = document.getElementById('resultado');
+
+    const descricoes = {
+      "gripe": "Gripe = você vai se sentir morto por 3 dias",
+      "dengue": "Dengue = febre infernal que te faz implorar pela morte",
+      "sarampo": "Sarampo = manchas e sofrimento interminável",
+      "catapora": "Catapora = coceira que te enlouquece",
+      "covid": "COVID-19 = confinamento eterno e falta de ar",
+      "ebola": "Ebola = morte quase garantida, prepare-se",
+      "zika": "Zika = caos para você e para o futuro",
+      "febreamarela": "Febre Amarela = vômitos, delírios e desespero",
+      "tuberculose": "Tuberculose = im afraid ArthurMorgan",
+      "hepatite": "Hepatite = fígado em chamas e dor constante",
+      "hiv": "HIV = luta diária até o fim"
+    };
+
+    susBtn.addEventListener('click', () => {
+      doencaContainer.style.display = doencaContainer.style.display === 'none' ? 'block' : 'none';
+    });
+
+    doencaSelect.addEventListener('change', () => {
+      const doenca = doencaSelect.value;
+      descricao.textContent = descricoes[doenca] || "";
+    });
+
+    cureBtn.addEventListener('click', () => {
+      if (doencaSelect.value) {
+        resultado.style.display = 'block';
+        resultado.style.top = Math.random() * 80 + "%";
+        resultado.style.left = Math.random() * 80 + "%";
+      } else {
+        alert("Escolha uma doença primeiro!");
+      }
+    });
+  </script>
+</body>
+</html>
